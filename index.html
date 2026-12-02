@@ -2618,7 +2618,7 @@
               </div>
               <p>&bull; Báo giá có hiệu lực trong vòng 30 ngày kể từ ngày lập hoặc theo chính sách phân phối hiện hành.</p>
               <p>&bull; Toàn bộ sản phẩm 100% chính hãng mới xuất xưởng, đầy đủ tem mác, chứng nhận chất lượng và bảo hành chính hãng.</p>
-              <p>&bull; Đơn giá tính bằng Việt Nam Đồng (VNĐ). Chính sách chiết khấu và giao hàng áp dụng theo hợp đồng đại lý.</p>
+              <p>&bull; <strong>Đơn giá trên đã bao gồm thuế VAT.</strong> Đơn giá tính bằng Việt Nam Đồng (VNĐ). Chính sách chiết khấu và giao hàng áp dụng theo hợp đồng đại lý.</p>
               <p>&bull; Thời gian giao hàng tiêu chuẩn: Trong vòng 24h - 48h làm việc kể từ thời điểm chốt đơn hàng.</p>
             </div>
 
@@ -3150,8 +3150,8 @@
                     <span id="quoteCalcDiscount" class="font-mono font-bold text-rose-300">-0 đ</span>
                   </div>
                   <div class="flex justify-between text-slate-300">
-                    <span>Thuế VAT:</span>
-                    <span id="quoteCalcVat" class="font-mono font-bold text-sky-300">+0 đ</span>
+                    <span>Trong đó VAT (đã gồm trong giá):</span>
+                    <span id="quoteCalcVat" class="font-mono font-bold text-sky-300">0 đ</span>
                   </div>
                   <div class="border-t border-slate-700 pt-2 flex justify-between items-baseline">
                     <span class="font-bold text-sm">Tổng Thanh Toán:</span>
@@ -3276,7 +3276,7 @@
               <input type="number" id="quoteDiscountRate" value="0" min="0" max="50" oninput="recalcQuotation()" class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50 font-bold">
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Thuế VAT (%):</label>
+              <label class="block font-semibold text-slate-700 mb-1">Thuế VAT (%) <span class="font-normal text-slate-500">– đơn giá đã bao gồm VAT</span>:</label>
               <input type="number" id="quoteVatRate" value="10" min="0" max="10" oninput="recalcQuotation()" class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50 font-bold">
             </div>
             <div>
@@ -9115,7 +9115,7 @@
             TỔNG CỘNG: ${filtered.length} SẢN PHẨM BÁO GIÁ
           </td>
           <td colspan="${colSpan - 4}" class="py-2 px-3 text-right border border-slate-300 text-slate-600 font-normal italic">
-            * Báo giá đã bao gồm chiết khấu phân phối chính thức từ nhà sản xuất.
+            * Giá trên đã bao gồm thuế VAT và chiết khấu phân phối chính thức từ nhà sản xuất.
           </td>
         </tr>
       `;
@@ -10987,10 +10987,11 @@
       const afterDiscount = subtotal - discountAmount;
 
       const vatRate = parseFloat(document.getElementById('quoteVatRate').value) || 0;
-      const vatAmount = afterDiscount * (vatRate / 100);
+      // Đơn giá báo đã bao gồm VAT -> chỉ tách phần VAT nằm trong giá để hiển thị, không cộng thêm
+      const vatAmount = afterDiscount * vatRate / (100 + vatRate);
 
       const shippingFee = parseFloat(document.getElementById('quoteShippingFee').value) || 0;
-      let total = afterDiscount + vatAmount + shippingFee;
+      let total = afterDiscount + shippingFee;
 
       if (systemSettings.roundingRule > 1) {
         total = Math.round(total / systemSettings.roundingRule) * systemSettings.roundingRule;
@@ -10998,7 +10999,7 @@
 
       document.getElementById('quoteCalcSubtotal').innerText = formatVND(subtotal);
       document.getElementById('quoteCalcDiscount').innerText = '-' + formatVND(discountAmount);
-      document.getElementById('quoteCalcVat').innerText = '+' + formatVND(vatAmount);
+      document.getElementById('quoteCalcVat').innerText = formatVND(vatAmount);
       document.getElementById('quoteCalcTotal').innerText = formatVND(total);
 
       quotationDraft.subtotal = subtotal;
@@ -11071,6 +11072,7 @@
         discountAmount: quotationDraft.discountAmount,
         vatRate: quotationDraft.vatRate,
         vatAmount: quotationDraft.vatAmount,
+        vatIncluded: true,
         shippingFee: quotationDraft.shippingFee,
         totalAmount: quotationDraft.totalAmount,
         items: JSON.parse(JSON.stringify(quotationDraft.items))
@@ -11169,10 +11171,17 @@
                 <span class="font-mono font-bold">-${formatVND(quote.discountAmount)}</span>
               </div>
             ` : ''}
-            <div class="flex justify-between text-slate-600">
-              <span>Thuế VAT (${quote.vatRate}%):</span>
-              <span class="font-mono font-bold text-slate-800">+${formatVND(quote.vatAmount)}</span>
-            </div>
+            ${quote.vatIncluded ? `
+              <div class="flex justify-between text-slate-500 italic">
+                <span>Trong đó thuế VAT (${quote.vatRate}%):</span>
+                <span class="font-mono">${formatVND(quote.vatAmount)}</span>
+              </div>
+            ` : `
+              <div class="flex justify-between text-slate-600">
+                <span>Thuế VAT (${quote.vatRate}%):</span>
+                <span class="font-mono font-bold text-slate-800">+${formatVND(quote.vatAmount)}</span>
+              </div>
+            `}
             ${quote.shippingFee > 0 ? `
               <div class="flex justify-between text-slate-600">
                 <span>Phí vận chuyển:</span>
@@ -11183,6 +11192,7 @@
               <span class="font-black text-slate-900 text-sm">TỔNG THANH TOÁN:</span>
               <span class="font-mono font-black text-sky-900 text-base">${formatVND(quote.totalAmount)}</span>
             </div>
+            ${quote.vatIncluded ? `<div class="text-[10px] text-slate-500 italic text-right">(Đơn giá đã bao gồm thuế VAT)</div>` : ''}
           </div>
         </div>
 
