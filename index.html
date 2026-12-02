@@ -2516,6 +2516,21 @@
             </div>
           </div>
 
+          <!-- CHỌN NHIỀU SẢN PHẨM CHO BÁO GIÁ KÊNH (KHÔNG IN) -->
+          <div class="no-print bg-white rounded-xl border border-indigo-200 shadow-sm mb-4 max-w-5xl mx-auto overflow-hidden">
+            <div class="p-3 bg-indigo-50 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-indigo-900">☑ Chọn Sản Phẩm Đưa Vào Báo Giá</span>
+              <span id="cqSelectModeNote" class="text-[11px] text-indigo-700"></span>
+            </div>
+            <div class="p-3 flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" onclick="cqSelectAllVisible(true)" class="px-3 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-lg font-bold">☑ Chọn tất cả (theo bộ lọc)</button>
+              <button type="button" onclick="cqSelectAllVisible(false)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold">☐ Bỏ chọn (theo bộ lọc)</button>
+              <button type="button" onclick="cqClearSelection()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg font-bold">Xóa toàn bộ lựa chọn</button>
+              <span class="text-slate-500">Hiển thị <b id="cqPickVisible">0</b> mã · Đã chọn <b id="cqPickSelected" class="text-indigo-700">0</b> mã</span>
+            </div>
+            <div id="cqPickList" class="mx-3 mb-3 max-h-60 overflow-y-auto border border-slate-200 rounded-lg p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 text-xs"></div>
+          </div>
+
           <!-- FORM BÁO GIÁ TRANG TRỌNG CHUẨN IN ẤN & XUẤT PDF -->
           <div id="channelQuotePrintArea" class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 md:p-10 max-w-5xl mx-auto channel-quote-paper">
             
@@ -8964,12 +8979,12 @@
       }
 
       // Lọc danh sách sản phẩm
-      let filtered = db.products.filter(p => {
-        const matchBrand = (brand === 'ALL' || p.brand === brand);
-        const matchCat = (cat === 'ALL' || p.categoryName.toUpperCase().includes(cat.toUpperCase()));
-        const matchQ = !q || p.canonicalCode.toUpperCase().includes(q) || p.name.toUpperCase().includes(q) || (p.specs || '').toUpperCase().includes(q);
-        return matchBrand && matchCat && matchQ;
-      });
+      const byFilter = getChannelQuoteFilteredProducts();
+      renderChannelQuotePicker(byFilter);
+      // Nếu đã tick chọn mã -> chỉ báo giá các mã đã chọn; nếu chưa chọn -> báo giá toàn bộ mã theo bộ lọc
+      let filtered = cqSelected.size > 0
+        ? db.products.filter(p => cqSelected.has(p.canonicalCode))
+        : byFilter;
 
       const thead = document.getElementById('cqTableHead');
       const tbody = document.getElementById('cqTableBody');
@@ -9107,6 +9122,64 @@
 
       tbody.innerHTML = rowsHtml;
       safeLucideIcons();
+    }
+
+    /* ===== CHỌN NHIỀU SẢN PHẨM CHO BÁO GIÁ KÊNH ===== */
+    const cqSelected = new Set();
+
+    function getChannelQuoteFilteredProducts() {
+      const db = getDB();
+      const brand = document.getElementById('cqFilterBrand') ? document.getElementById('cqFilterBrand').value : 'ALL';
+      const cat = document.getElementById('cqFilterCat') ? document.getElementById('cqFilterCat').value : 'ALL';
+      const q = (document.getElementById('cqFilterSearch') ? document.getElementById('cqFilterSearch').value : '').trim().toUpperCase();
+      return db.products.filter(p => {
+        const matchBrand = (brand === 'ALL' || p.brand === brand);
+        const matchCat = (cat === 'ALL' || (p.categoryName || '').toUpperCase().includes(cat.toUpperCase()));
+        const matchQ = !q || p.canonicalCode.toUpperCase().includes(q) || p.name.toUpperCase().includes(q) || (p.specs || '').toUpperCase().includes(q);
+        return matchBrand && matchCat && matchQ;
+      });
+    }
+
+    function renderChannelQuotePicker(list) {
+      const box = document.getElementById('cqPickList');
+      if (!box) return;
+      const priceKey = currentChannelQuoteType === 'ONLINE' ? 'nppOnlinePrice' : 'nppOfflinePrice';
+      box.innerHTML = list.length === 0
+        ? '<div class="p-3 text-slate-400 italic">Không có sản phẩm phù hợp bộ lọc.</div>'
+        : list.map(p => {
+            const on = cqSelected.has(p.canonicalCode);
+            const code = escapeHtml(p.canonicalCode);
+            return `
+              <label class="flex items-start gap-2 p-1.5 rounded cursor-pointer ${on ? 'bg-indigo-50 border border-indigo-200' : 'hover:bg-slate-50 border border-transparent'}">
+                <input type="checkbox" class="mt-0.5" ${on ? 'checked' : ''} onchange="cqToggle('${code}')">
+                <span class="min-w-0">
+                  <span class="font-mono font-bold text-sky-800">${code}</span>
+                  <span class="text-slate-700"> ${escapeHtml(p.name)}</span>
+                  <span class="block text-[10px] text-slate-400 font-mono">${formatVND(p[priceKey] || 0)}</span>
+                </span>
+              </label>`;
+          }).join('');
+
+      document.getElementById('cqPickVisible').innerText = list.length;
+      document.getElementById('cqPickSelected').innerText = cqSelected.size;
+      document.getElementById('cqSelectModeNote').innerText = cqSelected.size > 0
+        ? `Bảng báo giá bên dưới chỉ gồm ${cqSelected.size} mã đã chọn`
+        : 'Chưa chọn mã nào → bảng báo giá gồm tất cả mã theo bộ lọc';
+    }
+
+    function cqToggle(code) {
+      if (cqSelected.has(code)) cqSelected.delete(code); else cqSelected.add(code);
+      renderChannelQuote();
+    }
+
+    function cqSelectAllVisible(select) {
+      getChannelQuoteFilteredProducts().forEach(p => select ? cqSelected.add(p.canonicalCode) : cqSelected.delete(p.canonicalCode));
+      renderChannelQuote();
+    }
+
+    function cqClearSelection() {
+      cqSelected.clear();
+      renderChannelQuote();
     }
 
     function printChannelQuote() {
