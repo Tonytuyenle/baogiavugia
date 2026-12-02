@@ -3176,11 +3176,62 @@
             </div>
           </div>
 
+          <!-- MULTI-SELECT PRODUCTS TO QUOTE -->
+          <div class="bg-white rounded-xl border border-indigo-200 shadow-sm mb-4 overflow-hidden">
+            <div class="p-3 bg-indigo-50 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-indigo-900 flex items-center gap-1.5"><i data-lucide="list-checks" class="w-4 h-4"></i> Chọn Nhiều Sản Phẩm Cùng Lúc</span>
+              <span class="text-[11px] text-indigo-700">Tick các mã cần báo giá (4, 5, 10 mã... hoặc tất cả) rồi bấm "Thêm Các Mã Đã Chọn"</span>
+            </div>
+            <div class="p-3 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+              <div class="sm:col-span-2 relative">
+                <input type="text" id="mqSearch" oninput="renderMultiQuotePicker()" placeholder="Tìm theo mã hoặc tên sản phẩm..." class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50">
+              </div>
+              <select id="mqBrand" onchange="renderMultiQuotePicker()" class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50 font-semibold"></select>
+              <select id="mqCategory" onchange="renderMultiQuotePicker()" class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50 font-semibold"></select>
+            </div>
+            <div class="px-3 pb-2 flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" onclick="mqSelectAllVisible(true)" class="px-3 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-lg font-bold">☑ Chọn tất cả (đang hiển thị)</button>
+              <button type="button" onclick="mqSelectAllVisible(false)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold">☐ Bỏ chọn</button>
+              <span class="text-slate-500">Đang hiển thị <b id="mqVisibleCount">0</b> mã · Đã chọn <b id="mqSelectedCount" class="text-indigo-700">0</b> mã</span>
+            </div>
+            <div class="mx-3 mb-3 border border-slate-200 rounded-lg max-h-72 overflow-y-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 text-slate-600 font-bold uppercase text-[10px] sticky top-0">
+                  <tr>
+                    <th class="py-2 px-2 w-8 text-center"><input type="checkbox" id="mqHeaderCheck" onchange="mqSelectAllVisible(this.checked)"></th>
+                    <th class="py-2 px-2">Model</th>
+                    <th class="py-2 px-2">Tên Sản Phẩm</th>
+                    <th class="py-2 px-2">Hãng</th>
+                    <th class="py-2 px-2">Nhóm</th>
+                    <th class="py-2 px-2 text-right">Đơn Giá Áp Dụng</th>
+                  </tr>
+                </thead>
+                <tbody id="mqTbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="px-3 pb-3 flex flex-wrap items-end gap-3 text-xs">
+              <div class="w-28">
+                <label class="block font-semibold text-slate-700 mb-1">SL mỗi mã:</label>
+                <input type="number" id="mqQty" value="1" min="1" class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50 font-bold text-center">
+              </div>
+              <div class="w-28">
+                <label class="block font-semibold text-slate-700 mb-1">CK dòng (%):</label>
+                <input type="number" id="mqDiscount" value="0" min="0" max="100" class="w-full border border-slate-200 rounded-lg p-2 bg-slate-50 font-bold text-center">
+              </div>
+              <button type="button" onclick="addSelectedProductsToQuotation()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow flex items-center gap-1">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Thêm Các Mã Đã Chọn Vào Báo Giá
+              </button>
+            </div>
+          </div>
+
           <!-- QUOTATION ITEMS TABLE -->
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6">
             <div class="p-3 bg-slate-100 border-b border-slate-200 font-bold text-xs text-slate-700 flex justify-between items-center">
-              <span>Danh Sách Sản Phẩm Báo Giá</span>
-              <span class="text-[11px] font-normal text-slate-500">Có thể sửa số lượng và chiết khấu trực tiếp trên từng dòng</span>
+              <span>Danh Sách Sản Phẩm Báo Giá (<span id="quoteItemsCount">0</span> mã)</span>
+              <span class="flex items-center gap-3">
+                <span class="text-[11px] font-normal text-slate-500">Có thể sửa số lượng và chiết khấu trực tiếp trên từng dòng</span>
+                <button type="button" onclick="clearQuotationItems()" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-[11px] font-bold">Xóa hết</button>
+              </span>
             </div>
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase text-[10px]">
@@ -10675,6 +10726,7 @@
 
       recalcQuotation();
       renderQuotationItemsTable();
+      initMultiQuotePicker();
     }
 
     function handleQuotationCustomerChange(custId) {
@@ -10693,9 +10745,110 @@
       const code = document.getElementById('addProductToQuoteSelect').value;
       const qty = parseInt(document.getElementById('addProductQty').value) || 1;
       const discount = parseFloat(document.getElementById('addProductDiscount').value) || 0;
-      const priceType = document.getElementById('quotePriceTypeSelect').value;
 
+      pushProductToQuotationDraft(getDB(), code, qty, discount);
+
+      document.getElementById('addProductQty').value = 1;
+      recalcQuotation();
+      renderQuotationItemsTable();
+    }
+
+    /* ===== CHỌN NHIỀU SẢN PHẨM CÙNG LÚC ===== */
+    const mqSelected = new Set();
+
+    function initMultiQuotePicker() {
       const db = getDB();
+      const brands = [...new Set(db.products.map(p => p.brand).filter(Boolean))].sort();
+      const cats = [...new Set(db.products.map(p => p.categoryName).filter(Boolean))].sort();
+      const brandSel = document.getElementById('mqBrand');
+      const catSel = document.getElementById('mqCategory');
+      const prevBrand = brandSel.value, prevCat = catSel.value;
+      brandSel.innerHTML = '<option value="">Tất cả thương hiệu</option>' + brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+      catSel.innerHTML = '<option value="">Tất cả nhóm hàng</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      brandSel.value = brands.includes(prevBrand) ? prevBrand : '';
+      catSel.value = cats.includes(prevCat) ? prevCat : '';
+      renderMultiQuotePicker();
+    }
+
+    function getMultiQuoteVisibleProducts() {
+      const db = getDB();
+      const q = (document.getElementById('mqSearch').value || '').trim().toLowerCase();
+      const brand = document.getElementById('mqBrand').value;
+      const cat = document.getElementById('mqCategory').value;
+      return db.products.filter(p =>
+        (!brand || p.brand === brand) &&
+        (!cat || p.categoryName === cat) &&
+        (!q || (p.canonicalCode + ' ' + p.name).toLowerCase().includes(q))
+      );
+    }
+
+    function renderMultiQuotePicker() {
+      const tbody = document.getElementById('mqTbody');
+      if (!tbody) return;
+      const priceType = document.getElementById('quotePriceTypeSelect').value;
+      const list = getMultiQuoteVisibleProducts();
+      const inQuote = new Set(quotationDraft.items.map(it => it.productCode));
+
+      tbody.innerHTML = list.length === 0
+        ? '<tr><td colspan="6" class="p-4 text-center text-slate-400">Không có sản phẩm phù hợp bộ lọc.</td></tr>'
+        : list.map(p => {
+            const checked = mqSelected.has(p.canonicalCode);
+            const code = escapeHtml(p.canonicalCode);
+            return `
+              <tr class="cursor-pointer ${checked ? 'bg-indigo-50' : 'hover:bg-slate-50'}" onclick="mqToggle('${code}', event)">
+                <td class="py-1.5 px-2 text-center"><input type="checkbox" ${checked ? 'checked' : ''} onclick="mqToggle('${code}', event)"></td>
+                <td class="py-1.5 px-2 font-mono font-bold text-sky-800">${code}${inQuote.has(p.canonicalCode) ? ' <span class="text-[9px] text-emerald-600 font-sans">(đã có)</span>' : ''}</td>
+                <td class="py-1.5 px-2 font-semibold text-slate-800">${escapeHtml(p.name)}</td>
+                <td class="py-1.5 px-2 text-slate-600">${escapeHtml(p.brand || '')}</td>
+                <td class="py-1.5 px-2 text-slate-500">${escapeHtml(p.categoryName || '')}</td>
+                <td class="py-1.5 px-2 text-right font-mono">${formatVND(p[priceType] || p.nppOnlinePrice || 0)}</td>
+              </tr>`;
+          }).join('');
+
+      document.getElementById('mqVisibleCount').innerText = list.length;
+      document.getElementById('mqSelectedCount').innerText = mqSelected.size;
+      document.getElementById('mqHeaderCheck').checked = list.length > 0 && list.every(p => mqSelected.has(p.canonicalCode));
+    }
+
+    function mqToggle(code, ev) {
+      if (ev) ev.stopPropagation();
+      if (mqSelected.has(code)) mqSelected.delete(code); else mqSelected.add(code);
+      renderMultiQuotePicker();
+    }
+
+    function mqSelectAllVisible(select) {
+      getMultiQuoteVisibleProducts().forEach(p => select ? mqSelected.add(p.canonicalCode) : mqSelected.delete(p.canonicalCode));
+      renderMultiQuotePicker();
+    }
+
+    function addSelectedProductsToQuotation() {
+      if (mqSelected.size === 0) {
+        alert('Hãy tick chọn ít nhất 1 sản phẩm!');
+        return;
+      }
+      const qty = parseInt(document.getElementById('mqQty').value) || 1;
+      const discount = parseFloat(document.getElementById('mqDiscount').value) || 0;
+      const db = getDB();
+      // Giữ đúng thứ tự như danh mục sản phẩm
+      const codes = db.products.map(p => p.canonicalCode).filter(c => mqSelected.has(c));
+      codes.forEach(code => pushProductToQuotationDraft(db, code, qty, discount));
+
+      mqSelected.clear();
+      recalcQuotation();
+      renderQuotationItemsTable();
+      showToast(`Đã thêm ${codes.length} sản phẩm vào báo giá!`);
+    }
+
+    function clearQuotationItems() {
+      if (quotationDraft.items.length === 0) return;
+      if (!confirm(`Xóa toàn bộ ${quotationDraft.items.length} sản phẩm khỏi báo giá đang lập?`)) return;
+      quotationDraft.items = [];
+      recalcQuotation();
+      renderQuotationItemsTable();
+    }
+
+    function pushProductToQuotationDraft(db, code, qty, discount) {
+      const priceType = document.getElementById('quotePriceTypeSelect').value;
       const prod = db.products.find(p => p.canonicalCode === code);
       if (!prod) return;
 
@@ -10718,10 +10871,6 @@
           lineTotal: qty * unitPrice * (1 - (discount / 100))
         });
       }
-
-      document.getElementById('addProductQty').value = 1;
-      recalcQuotation();
-      renderQuotationItemsTable();
     }
 
     function removeQuotationItem(idx) {
@@ -10786,11 +10935,15 @@
       quotationDraft.vatAmount = vatAmount;
       quotationDraft.shippingFee = shippingFee;
       quotationDraft.totalAmount = total;
+      renderMultiQuotePicker();
     }
 
     function renderQuotationItemsTable() {
       const tbody = document.getElementById('quoteItemsTbody');
       const empty = document.getElementById('emptyQuoteItemsNotice');
+      const countEl = document.getElementById('quoteItemsCount');
+      if (countEl) countEl.innerText = quotationDraft.items.length;
+      renderMultiQuotePicker();
 
       if (quotationDraft.items.length === 0) {
         tbody.innerHTML = '';
