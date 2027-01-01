@@ -17,7 +17,7 @@ const wb = XLSX.utils.book_new();
 const sheet1Aoa = [
   ['CÔNG TY TNHH HỢP TÁC VŨ GIA - BIỂU MẪU CẬP NHẬT GIÁ BÁN & GIÁ NPP THEO TỪNG KÊNH'],
   ['(Chỉ cần chỉnh sửa mức giá của kênh cần cập nhật. Cột nào không đổi có thể giữ nguyên hoặc để trống)'],
-  ['Ngày tạo biểu mẫu: 09/11/2026 | Quy mô danh mục chuẩn: 63 Model Lock&King & Takin'],
+  ['Ngày tạo biểu mẫu: 09/11/2026 | Quy mô danh mục chuẩn: ' + products.length + ' Model Lock&King & Takin'],
   [],
   [
     'STT',

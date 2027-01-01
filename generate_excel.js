@@ -11,7 +11,7 @@ const fn = new Function(fnCode + '; return getInitialData();');
 const data = fn();
 const products = data.products;
 
-// SHEET 1: BẢNG GIÁ CHUẨN 65 MÃ LOCK&KING & TAKIN (52 Lock&King + 13 Takin)
+// SHEET 1: BẢNG GIÁ CHUẨN LOCK&KING & TAKIN
 const rowsSheet1 = [
   ['STT', 'Thương Hiệu', 'Phân Loại', 'Model (Mã Sản Phẩm)', 'Tên Sản Phẩm', 'Giá NPP Online (VNĐ)', 'Giá Facebook (VNĐ)', 'Giá Sàn TMĐT (VNĐ)', 'Giá Niêm Yết (VNĐ)', 'Lợi Nhuận NPP (VNĐ)', '% LN NPP / Facebook']
 ];
@@ -49,7 +49,7 @@ ws1['!cols'] = [
   { wch: 18 }  // % LN
 ];
 
-XLSX.utils.book_append_sheet(wb, ws1, 'Bang_Gia_Chuan_65_Ma');
+XLSX.utils.book_append_sheet(wb, ws1, 'Bang_Gia_Chuan_' + products.length + '_Ma');
 
 // SHEET 2: BẢNG CHÊNH LỆCH TẦNG GIÁ (VỐN NHẬP - NPP ONLINE - FACEBOOK - SÀN TMĐT - NIÊM YẾT)
 const rowsSheet2 = [

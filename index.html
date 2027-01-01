@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bảng Phân Loại Giá NPP Online | Lock&King & Takin (63 Model)</title>
+  <title data-count-text="Bảng Phân Loại Giá NPP Online | Lock&King & Takin ({total} Model)">Bảng Phân Loại Giá NPP Online | Lock&King & Takin (78 Model)</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -337,8 +337,8 @@
 
         <button onclick="navigateTab('products')" id="nav-products" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
           <i data-lucide="package" class="w-4 h-4 text-emerald-400"></i>
-          <span class="flex-1 text-left">Bảng Giá Sản Phẩm (63 Mã)</span>
-          <span id="badgeProductCount" class="text-[10px] bg-slate-800 text-sky-300 px-2 py-0.5 rounded-full font-bold">65</span>
+          <span class="flex-1 text-left">Bảng Giá Sản Phẩm (<span data-count="total">78</span> Mã)</span>
+          <span data-count="total" id="badgeProductCount" class="text-[10px] bg-slate-800 text-sky-300 px-2 py-0.5 rounded-full font-bold">78</span>
         </button>
 
         <button onclick="navigateTab('channel-quote')" id="nav-channel-quote" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
@@ -350,7 +350,7 @@
         <button onclick="navigateTab('inventory')" id="nav-inventory" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
           <i data-lucide="boxes" class="w-4 h-4 text-emerald-400"></i>
           <span class="flex-1 text-left">Quản Lý Tồn Kho</span>
-          <span id="badgeInventoryStock" class="text-[9px] bg-emerald-950/80 text-emerald-300 border border-emerald-700 px-1.5 py-0.5 rounded font-bold">57 SKU</span>
+          <span id="badgeInventoryStock" class="text-[9px] bg-emerald-950/80 text-emerald-300 border border-emerald-700 px-1.5 py-0.5 rounded font-bold"><span data-count="inv">65</span> SKU</span>
         </button>
 
         <button onclick="navigateTab('campaigns')" id="nav-campaigns" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
@@ -362,7 +362,7 @@
         <button onclick="navigateTab('media-assets')" id="nav-media-assets" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
           <i data-lucide="folder-heart" class="w-4 h-4 text-emerald-400"></i>
           <span class="flex-1 text-left">Kho Ảnh & Tư Liệu</span>
-          <span id="badgeMediaAssetsCount" class="text-[9px] bg-emerald-950/80 text-emerald-300 border border-emerald-700 px-1.5 py-0.5 rounded font-bold">65 Bộ Kit</span>
+          <span id="badgeMediaAssetsCount" class="text-[9px] bg-emerald-950/80 text-emerald-300 border border-emerald-700 px-1.5 py-0.5 rounded font-bold">78 Bộ Kit</span>
         </button>
 
         <button onclick="navigateTab('partners-media')" id="nav-partners-media" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
@@ -373,7 +373,7 @@
 
         <button onclick="openCatalogPdfModal()" class="nav-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-rose-300 hover:bg-rose-950/60 hover:text-white transition">
           <i data-lucide="file-down" class="w-4 h-4 text-rose-400"></i>
-          <span class="flex-1 text-left">Xuất File PDF (63 Mã)</span>
+          <span class="flex-1 text-left">Xuất File PDF (<span data-count="total">78</span> Mã)</span>
           <span class="text-[9px] bg-rose-900/80 text-rose-200 border border-rose-700 px-1.5 py-0.5 rounded font-bold">PDF</span>
         </button>
 
@@ -462,7 +462,7 @@
             <input 
               type="text" 
               id="globalSearchInput"
-              placeholder="Tra cứu nhanh 63 mã: Nhập mã model (LK-..., TK-...), tên sản phẩm..."
+              data-count-placeholder="Tra cứu nhanh {total} mã: Nhập mã model (LK-..., TK-...), tên sản phẩm..." placeholder="Tra cứu nhanh 78 mã: Nhập mã model (LK-..., TK-...), tên sản phẩm..."
               oninput="handleGlobalSearch(this.value)"
               class="w-full pl-9 pr-24 py-2 bg-slate-100 border border-slate-200 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 transition"
             />
@@ -478,9 +478,9 @@
             <span>Thông Báo Báo Giá (18/10)</span>
           </button>
 
-          <button onclick="openCatalogPdfModal()" class="flex items-center space-x-1.5 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 rounded-lg text-xs font-bold transition shadow-sm" title="Xuất toàn bộ bảng giá 63 mã kèm hình ảnh ra file PDF">
+          <button onclick="openCatalogPdfModal()" class="flex items-center space-x-1.5 px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 rounded-lg text-xs font-bold transition shadow-sm" data-count-title="Xuất toàn bộ bảng giá {total} mã kèm hình ảnh ra file PDF" title="Xuất toàn bộ bảng giá 78 mã kèm hình ảnh ra file PDF">
             <i data-lucide="file-down" class="w-3.5 h-3.5 text-rose-600"></i>
-            <span>Xuất File PDF (63 Mã)</span>
+            <span>Xuất File PDF (<span data-count="total">78</span> Mã)</span>
           </button>
 
           <button onclick="exportCatalogToExcel()" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 rounded-lg text-xs font-bold transition shadow-sm" title="Xuất file Excel chuẩn form mẫu phần mềm theo phân quyền">
@@ -502,13 +502,13 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-3">
             <div>
               <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
-                Bảng Phân Loại Giá – Kênh NPP Online (63 Mã)
+                <span>Bảng Phân Loại Giá – Kênh NPP Online (<span data-count="total">78</span> Mã)</span>
               </h2>
-              <p class="text-xs text-slate-500 mt-0.5">Phần I: Lock&King (50 Mã) | Phần II: Takin (13 Mã) - Giá và lợi nhuận tham chiếu từ danh mục gốc</p>
+              <p class="text-xs text-slate-500 mt-0.5">Phần I: Lock&King (<span data-count="lk">63</span> Mã) | Phần II: Takin (<span data-count="tk">15</span> Mã) - Giá và lợi nhuận tham chiếu từ danh mục gốc</p>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="navigateTab('inventory')" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1.5">
-                <i data-lucide="boxes" class="w-3.5 h-3.5"></i> Quản Lý Tồn Kho (63 Mã)
+                <i data-lucide="boxes" class="w-3.5 h-3.5"></i> <span>Quản Lý Tồn Kho (<span data-count="inv">65</span> Mã)</span>
               </button>
               <button onclick="navigateTab('campaigns')" class="px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1.5">
                 <i data-lucide="gift" class="w-3.5 h-3.5"></i> Chương Trình (KM)
@@ -523,7 +523,7 @@
                 <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Xuất PDF Bảng Giá
               </button>
               <button onclick="navigateTab('products')" class="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1.5">
-                <i data-lucide="package" class="w-3.5 h-3.5"></i> Xem Bảng Giá 63 Mã)
+                <i data-lucide="package" class="w-3.5 h-3.5"></i> <span>Xem Bảng Giá (<span data-count="total">78</span> Mã)</span>
               </button>
               <button onclick="navigateTab('new-quote')" class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1.5">
                 <i data-lucide="file-plus" class="w-3.5 h-3.5"></i> Lập Báo Giá
@@ -537,12 +537,12 @@
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between transition hover:shadow-md">
               <div>
                 <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tổng Số Model Kênh Online</p>
-                <h3 class="text-2xl font-black text-slate-900 mt-1">56 <span class="text-xs font-semibold text-slate-500">mã</span></h3>
+                <h3 class="text-2xl font-black text-slate-900 mt-1"><span data-count="online">78</span> <span class="text-xs font-semibold text-slate-500">mã</span></h3>
                 <span class="text-[10px] text-sky-600 font-bold flex items-center gap-1 mt-0.5">
-                  <span class="w-2 h-2 rounded-full bg-sky-500"></span> 50 Lock&King | 13 Takin
+                  <span class="w-2 h-2 rounded-full bg-sky-500"></span> <span><span data-count="lk">63</span> Lock&King | <span data-count="tk">15</span> Takin</span>
                 </span>
               </div>
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-50 to-sky-100 border border-sky-200/80 shadow-xs flex items-center justify-center shrink-0 transition-transform hover:scale-105" title="Tổng 56 model kinh doanh kênh online">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-50 to-sky-100 border border-sky-200/80 shadow-xs flex items-center justify-center shrink-0 transition-transform hover:scale-105" data-count-title="Tổng {online} model kinh doanh kênh online" title="Tổng 78 model kinh doanh kênh online">
                 <!-- Shopping Package & Online Catalog SVG -->
                 <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
@@ -603,12 +603,12 @@
             <div class="bg-white p-4 rounded-xl border border-amber-200 bg-amber-50/20 shadow-sm flex items-center justify-between transition hover:shadow-md">
               <div>
                 <p class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">Lệch Giá Online vs Offline</p>
-                <h3 class="text-2xl font-black text-amber-700 mt-1">11 <span class="text-xs font-semibold text-slate-500">mã</span></h3>
+                <h3 class="text-2xl font-black text-amber-700 mt-1"><span data-count="offHigher">34</span> <span class="text-xs font-semibold text-slate-500">mã</span></h3>
                 <span class="text-[10px] text-amber-800 font-bold flex items-center gap-1 mt-0.5">
                   <i data-lucide="tag" class="w-3 h-3"></i> Giá Offline cao hơn Online
                 </span>
               </div>
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200/80 shadow-xs flex items-center justify-center shrink-0 transition-transform hover:scale-105" title="11 mã có sự chênh lệch giá giữa kênh Online và Offline">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200/80 shadow-xs flex items-center justify-center shrink-0 transition-transform hover:scale-105" data-count-title="{offHigher} mã có giá Offline cao hơn Online" title="34 mã có sự chênh lệch giá giữa kênh Online và Offline">
                 <!-- Balance Scale & Price Comparison SVG -->
                 <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
@@ -743,9 +743,9 @@
               </div>
 
               <select id="productFilterBrand" onchange="renderProductTable()" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 font-bold text-slate-700">
-                <option value="">Tất Cả Thương Hiệu (63 Mã)</option>
-                <option value="Lock&King">Phần I: Lock&King (50 Mã)</option>
-                <option value="Takin">Phần II: Takin (13 Mã)</option>
+                <option value="" data-count-text="Tất Cả Thương Hiệu ({total} Mã)">Tất Cả Thương Hiệu (78 Mã)</option>
+                <option value="Lock&King" data-count-text="Phần I: Lock&King ({lk} Mã)">Phần I: Lock&King (63 Mã)</option>
+                <option value="Takin" data-count-text="Phần II: Takin ({tk} Mã)">Phần II: Takin (15 Mã)</option>
               </select>
 
               <select id="productFilterCategory" onchange="renderProductTable()" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50">
@@ -767,7 +767,7 @@
 
             <div class="text-slate-500">
               Đang hiển thị: <strong id="productShowingCount" class="text-sky-700 font-bold">56</strong> mã sản phẩm
-    <button onclick="openSystemResetConfirm()" class="ml-2 px-2 py-0.5 bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 rounded text-[10px] font-bold" title="Bấm vào đây để nạp lại đầy đủ 63 mã nếu dữ liệu gặp sự cố">
+    <button onclick="openSystemResetConfirm()" class="ml-2 px-2 py-0.5 bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 rounded text-[10px] font-bold" title="Bấm vào đây để nạp lại đầy đủ danh mục mã nếu dữ liệu gặp sự cố">
       Khôi phục gốc
     </button>
             </div>
@@ -1356,7 +1356,7 @@
                 <div>
                   <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tổng Số Model Áp Dụng</p>
                   <h3 id="kpiDiffTotalCount" class="text-xl font-black text-slate-900 mt-0.5">65 <span class="text-xs font-semibold text-slate-500">mã</span></h3>
-                  <span class="text-[10px] text-sky-600 font-bold">50 Lock&King | 13 Takin</span>
+                  <span class="text-[10px] text-sky-600 font-bold"><span data-count="lk">63</span> Lock&King | <span data-count="tk">15</span> Takin</span>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-black">
                   <i data-lucide="layers" class="w-5 h-5"></i>
@@ -1446,7 +1446,7 @@
                 <div>
                   <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tổng Số Model Áp Dụng</p>
                   <h3 id="kpiChangeTotalCount" class="text-xl font-black text-slate-900 mt-0.5">56 <span class="text-xs font-semibold text-slate-500">mã</span></h3>
-                  <span class="text-[10px] text-sky-600 font-bold">50 Lock&King | 13 Takin</span>
+                  <span class="text-[10px] text-sky-600 font-bold"><span data-count="lk">63</span> Lock&King | <span data-count="tk">15</span> Takin</span>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-black">
                   <i data-lucide="layers" class="w-5 h-5"></i>
@@ -1573,7 +1573,7 @@
                   <h2 class="text-xl font-black text-slate-900 tracking-tight">Quản Lý Tồn Kho Hàng Hóa</h2>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">
-                  Quản lý tồn kho 63 mã sản phẩm hiện hành (50 Lock&King, 13 Takin). Dữ liệu cập nhật từ DS_SP ngày 11/09/2026. Tự động lọc bỏ các mã ngoài danh mục khi nhập Excel.
+                  Quản lý tồn kho <span data-count="inv">65</span> mã sản phẩm hiện hành (<span data-count="invLk">0</span> Lock&King, <span data-count="invTk">0</span> Takin). Dữ liệu cập nhật từ DS_SP ngày 11/09/2026. Tự động lọc bỏ các mã ngoài danh mục khi nhập Excel.
                 </p>
               </div>
 
@@ -1697,9 +1697,9 @@
               <!-- LỌC NHÓM / THƯƠNG HIỆU -->
               <div class="lg:col-span-3">
                 <select id="invFilterBrand" onchange="renderInventoryTable(1)" class="w-full bg-slate-50 hover:bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-emerald-500 transition">
-                  <option value="ALL">Tất cả 63 mã sản phẩm</option>
-                  <option value="LOCK_KING">Chỉ Lock&King (50 Mã)</option>
-                  <option value="TAKIN">Chỉ Takin (13 Mã)</option>
+                  <option value="ALL" data-count-text="Tất cả {inv} mã sản phẩm">Tất cả 65 mã sản phẩm</option>
+                  <option value="LOCK_KING" data-count-text="Chỉ Lock&King ({invLk} Mã)">Chỉ Lock&King (0 Mã)</option>
+                  <option value="TAKIN" data-count-text="Chỉ Takin ({invTk} Mã)">Chỉ Takin (0 Mã)</option>
                 </select>
               </div>
 
@@ -1993,7 +1993,7 @@
               </button>
 
               <button onclick="downloadAllAssetsGuide()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1.5 transition">
-                <i data-lucide="file-text" class="w-4 h-4"></i> Tải Catalogue PDF 63 Mã
+                <i data-lucide="file-text" class="w-4 h-4"></i> <span>Tải Catalogue PDF <span data-count="total">78</span> Mã</span>
               </button>
             </div>
           </div>
@@ -2070,8 +2070,8 @@
                 <select id="assetFilterBrand" onchange="renderMediaAssetsTab()"
                   class="w-full bg-slate-50 hover:bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-emerald-500 transition">
                   <option value="ALL">Tất cả thương hiệu (Lock&King & Takin)</option>
-                  <option value="Lock&King">Thương hiệu Lock&King (50 mã)</option>
-                  <option value="Takin">Thương hiệu Takin (15 mã)</option>
+                  <option value="Lock&King" data-count-text="Thương hiệu Lock&King ({lk} mã)">Thương hiệu Lock&King (63 mã)</option>
+                  <option value="Takin" data-count-text="Thương hiệu Takin ({tk} mã)">Thương hiệu Takin (15 mã)</option>
                 </select>
               </div>
 
@@ -2490,9 +2490,9 @@
               <!-- LỌC THƯƠNG HIỆU -->
               <div class="lg:col-span-2">
                 <select id="cqFilterBrand" onchange="renderChannelQuote()" class="w-full bg-slate-50 hover:bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-sky-500 transition">
-                  <option value="ALL">Tất cả thương hiệu (63 mã)</option>
-                  <option value="Lock&King">Lock&King (49 mã)</option>
-                  <option value="Takin">Takin (16 mã)</option>
+                  <option value="ALL" data-count-text="Tất cả thương hiệu ({total} mã)">Tất cả thương hiệu (78 mã)</option>
+                  <option value="Lock&King" data-count-text="Lock&King ({lk} mã)">Lock&King (63 mã)</option>
+                  <option value="Takin" data-count-text="Takin ({tk} mã)">Takin (15 mã)</option>
                 </select>
               </div>
 
@@ -2684,7 +2684,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-3">
             <div>
               <h2 class="text-xl font-black text-slate-900">Bảng Tra Cứu Từng Tầng Giá & % Tỷ Suất</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Lọc xem chi tiết theo từng loại giá hoặc tỷ lệ lợi nhuận của toàn bộ 63 mã</p>
+              <p class="text-xs text-slate-500 mt-0.5">Lọc xem chi tiết theo từng loại giá hoặc tỷ lệ lợi nhuận của toàn bộ <span data-count="total">78</span> mã</p>
             </div>
           </div>
 
@@ -2742,7 +2742,7 @@
               <p class="text-xs text-slate-500 mt-0.5">Tải lên file cập nhật giá nhập hoặc giá bán để đối chiếu</p>
             </div>
             <div class="flex items-center gap-2">
-              <a href="mau_cap_nhat_gia_theo_kenh.xlsx" download class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition active:scale-95" title="Tải file Excel mẫu chuẩn 63 mã để chỉnh sửa và cập nhật theo từng kênh">
+              <a href="mau_cap_nhat_gia_theo_kenh.xlsx" download class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition active:scale-95" title="Tải file Excel mẫu chuẩn toàn bộ mã để chỉnh sửa và cập nhật theo từng kênh">
                 <i data-lucide="download" class="w-4 h-4"></i> Tải File Excel Mẫu Cập Nhật Giá (Theo Kênh)
               </a>
               <a href="mau_cap_nhat_gia_theo_kenh.xlsx" download class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
@@ -3381,7 +3381,7 @@
               
               <div class="space-y-3 text-xs">
                 <p class="text-slate-600 leading-relaxed">
-                  Dữ liệu được lưu trữ tự động trong trình duyệt của bạn (LocalStorage). Bạn có thể xuất toàn bộ dữ liệu 63 mã thành tệp JSON an toàn.
+                  Dữ liệu được lưu trữ tự động trong trình duyệt của bạn (LocalStorage). Bạn có thể xuất toàn bộ dữ liệu <span data-count="total">78</span> mã thành tệp JSON an toàn.
                 </p>
 
                 <div class="flex flex-col gap-2 pt-2">
@@ -3389,7 +3389,7 @@
                     <i data-lucide="download" class="w-4 h-4"></i> Xuất File Sao Lưu (.JSON)
                   </button>
                   <button onclick="openSystemResetConfirm()" class="w-full py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Khôi Phục Dữ Liệu Gốc 63 Mã
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> <span>Khôi Phục Dữ Liệu Gốc <span data-count="total">78</span> Mã</span>
                   </button>
                 </div>
               </div>
@@ -3536,7 +3536,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="font-black text-sm text-white">Xuất File PDF – Bảng Phân Loại Giá NPP Online (63 Model)</h3>
+              <h3 class="font-black text-sm text-white">Xuất File PDF – Bảng Phân Loại Giá NPP Online (<span data-count="total">78</span> Model)</h3>
               <span class="text-[10px] bg-rose-950 text-rose-300 border border-rose-800 px-2 py-0.5 rounded font-bold">Khổ A4 Ngang</span>
             </div>
             <p class="text-[11px] text-slate-300">Giữ nguyên chuẩn form mẫu biểu của hãng • Đầy đủ hình ảnh sản phẩm • Tỷ lệ chuẩn A4 Landscape</p>
@@ -3549,9 +3549,9 @@
             <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-400"></i>
             <span class="text-slate-300 font-medium">Thương hiệu:</span>
             <select id="pdfBrandFilter" onchange="renderCatalogPdfArea()" class="bg-slate-900 border border-slate-600 text-amber-300 font-bold text-xs rounded px-2 py-0.5 focus:outline-none focus:border-sky-400 cursor-pointer">
-              <option value="ALL">Cả 2 (Lock&King + Takin - 63 mã)</option>
-              <option value="Lock&King">Chỉ Lock&King (44 Model)</option>
-              <option value="Takin">Chỉ Takin (13 Model)</option>
+              <option value="ALL" data-count-text="Cả 2 (Lock&King + Takin - {total} mã)">Cả 2 (Lock&King + Takin - 78 mã)</option>
+              <option value="Lock&King" data-count-text="Chỉ Lock&King ({lk} Model)">Chỉ Lock&King (63 Model)</option>
+              <option value="Takin" data-count-text="Chỉ Takin ({tk} Model)">Chỉ Takin (15 Model)</option>
             </select>
           </div>
 
@@ -3598,7 +3598,7 @@
           BIỂU GIÁ: BG-ONLINE-2026
         </div>
         <p style="color: #64748b; margin: 3px 0 0 0;">Ngày xuất: <strong style="color: #0f172a;">5/9/2026</strong></p>
-        <p style="color: #64748b; margin: 2px 0 0 0;">Quy mô: <strong>63 Model</strong> (50 Lock&King | 13 Takin)</p>
+        <p style="color: #64748b; margin: 2px 0 0 0;">Quy mô: <strong>78 Model</strong> (63 Lock&King | 15 Takin)</p>
       </div>
     </div>
 
@@ -8807,6 +8807,35 @@
       }
     }
 
+    // Đếm số mã theo dữ liệu thực tế (không ghi cố định trong nhãn)
+    function catalogCounts() {
+      const products = getDB().products || [];
+      const inventory = getInventoryDB();
+      const byBrand = (list, brand) => list.filter(x => x.brand === brand).length;
+      return {
+        total: products.length,
+        lk: byBrand(products, 'Lock&King'),
+        tk: byBrand(products, 'Takin'),
+        online: products.filter(p => p.nppOnlinePrice > 0).length,
+        offHigher: products.filter(p => p.nppOfflinePrice > p.nppOnlinePrice).length,
+        inv: inventory.length,
+        invLk: byBrand(inventory, 'Lock&King'),
+        invTk: byBrand(inventory, 'Takin')
+      };
+    }
+
+    // Điền số mã vào mọi nhãn có data-count / data-count-text / data-count-title / data-count-placeholder
+    function refreshCountLabels() {
+      const counts = catalogCounts();
+      const fill = tpl => tpl.replace(/\{(\w+)\}/g, (m, key) => (key in counts ? counts[key] : m));
+      document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
+      document.querySelectorAll('[data-count-text]').forEach(el => { el.textContent = fill(el.dataset.countText); });
+      document.querySelectorAll('[data-count-title]').forEach(el => { el.title = fill(el.dataset.countTitle); });
+      document.querySelectorAll('[data-count-placeholder]').forEach(el => { el.placeholder = fill(el.dataset.countPlaceholder); });
+      const badgeKit = document.getElementById('badgeMediaAssetsCount');
+      if (badgeKit) badgeKit.innerText = counts.total + ' Bộ Kit';
+    }
+
     function saveDB(db) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
@@ -8884,11 +8913,11 @@
 
       // Nhóm B: Bảng Giá & Sản Phẩm
       { code: 'EDIT_PRODUCT_PRICE', name: 'Chỉnh Sửa Giá & Thông Tin Sản Phẩm', group: 'Bảng Giá & Sản Phẩm', desc: 'Cho phép mở modal sửa thông tin và giá sản phẩm', icon: 'edit-3' },
-      { code: 'ADD_DELETE_PRODUCT', name: 'Thêm Mới / Xóa Mã Sản Phẩm', group: 'Bảng Giá & Sản Phẩm', desc: 'Cho phép xóa hoặc thêm mã hàng mới vào danh mục 63 mã', icon: 'plus-circle' },
+      { code: 'ADD_DELETE_PRODUCT', name: 'Thêm Mới / Xóa Mã Sản Phẩm', group: 'Bảng Giá & Sản Phẩm', desc: 'Cho phép xóa hoặc thêm mã hàng mới vào danh mục sản phẩm', icon: 'plus-circle' },
       { code: 'IMPORT_PRICE_EXCEL', name: 'Import File Excel Cập Nhật Giá', group: 'Bảng Giá & Sản Phẩm', desc: 'Upload file Excel bảng giá mới để đối soát và ghi đè', icon: 'file-spreadsheet' },
 
       // Nhóm C: Quản Lý Tồn Kho
-      { code: 'VIEW_INVENTORY', name: 'Xem Số Lượng Tồn Kho', group: 'Quản Lý Tồn Kho', desc: 'Xem số lượng tồn đầu, nhập, xuất, tồn cuối của 57 SKU', icon: 'boxes' },
+      { code: 'VIEW_INVENTORY', name: 'Xem Số Lượng Tồn Kho', group: 'Quản Lý Tồn Kho', desc: 'Xem số lượng tồn đầu, nhập, xuất, tồn cuối của các SKU', icon: 'boxes' },
       { code: 'UPDATE_INVENTORY', name: 'Cập Nhật / Điều Chỉnh Tồn Kho', group: 'Quản Lý Tồn Kho', desc: 'Nhập xuất tồn, import file Excel tồn kho hàng ngày', icon: 'refresh-cw' },
 
       // Nhóm D: Khách Hàng & Báo Giá
@@ -9518,6 +9547,7 @@
     }
 
     function navigateTab(tabId) {
+      refreshCountLabels();
       // Auto-close mobile sidebar if open
       toggleMobileSidebar(false);
 
@@ -9969,7 +9999,7 @@
                 <td colspan="${currentColSpan}" class="py-2.5 px-4 bg-gradient-to-r from-slate-950 via-sky-950 to-slate-900 border-y border-slate-700">
                   <div class="section-divider-content flex items-center gap-2">
                     <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
-                    ${p.brand === 'Lock&King' ? 'PHẦN I – THƯƠNG HIỆU LOCK&KING (50 Model)' : 'PHẦN II – THƯƠNG HIỆU TAKIN (13 Model)'}
+                    ${p.brand === 'Lock&King' ? 'PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' Model)' : 'PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' Model)'}
                   </div>
                 </td>
               </tr>
@@ -10366,7 +10396,7 @@
 
         if (!existing) {
           status = 'ERROR';
-          issues.push('Mã không có trong danh mục 63 mã');
+          issues.push('Mã không có trong danh mục sản phẩm');
           errCount++;
         } else {
           if (!pName) pName = existing.name;
@@ -11507,6 +11537,7 @@
 
     /* ================= CATALOG PDF EXPORT FUNCTIONS ================= */
     function openCatalogPdfModal() {
+      refreshCountLabels();
       // Đồng bộ bộ lọc thương hiệu từ Tab 2 sang nếu người dùng đã lọc
       const tab2Brand = document.getElementById('productFilterBrand') ? document.getElementById('productFilterBrand').value : '';
       const pdfBrandSelect = document.getElementById('pdfBrandFilter');
@@ -11591,7 +11622,7 @@
         if (p.brand !== lastBrand) {
           lastBrand = p.brand;
           lastCat = '';
-          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL)';
+          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL)';
           rowsHtml += `
             <tr class="bg-slate-900 text-white font-black text-xs uppercase tracking-wider select-none">
               <td colspan="11" class="py-2.5 px-4 bg-gradient-to-r from-slate-950 via-purple-950 to-slate-900 border-y border-slate-700">
@@ -11782,7 +11813,7 @@
           lastBrand = p.brand;
           lastCat = '';
           const brandRowIdx = rows.length;
-          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL)';
+          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL)';
           rows.push([brandTitle]);
           merges.push({ s: { r: brandRowIdx, c: 0 }, e: { r: brandRowIdx, c: colCount - 1 } });
         }
@@ -11983,7 +12014,7 @@
         if (p.brand !== lastBrand) {
           lastBrand = p.brand;
           lastCat = '';
-          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL)';
+          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL)';
           rowsHtml += `
             <tr class="bg-slate-900 text-white font-black text-xs uppercase tracking-wider select-none">
               <td colspan="9" class="py-2.5 px-4 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 border-y border-slate-700">
@@ -12114,7 +12145,7 @@
           lastBrand = p.brand;
           lastCat = '';
           const brandRowIdx = rows.length;
-          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL)';
+          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL)';
           rows.push([brandTitle]);
           merges.push({ s: { r: brandRowIdx, c: 0 }, e: { r: brandRowIdx, c: colCount - 1 } });
         }
@@ -12629,7 +12660,7 @@
               'BIỂU GIÁ: BG-BIEN-DONG-NPP' +
             '</div>' +
             '<p style="color: #64748b; margin: 2px 0 0 0;">Ngày xuất: <strong style="color: #0f172a;">' + todayStr + '</strong></p>' +
-            '<p style="color: #64748b; margin: 1px 0 0 0;">Quy mô: <strong>63 Model</strong> (50 Lock&King | 13 Takin)</p>' +
+            '<p style="color: #64748b; margin: 1px 0 0 0;">Quy mô: <strong>' + catalogCounts().total + ' Model</strong> (' + catalogCounts().lk + ' Lock&King | ' + catalogCounts().tk + ' Takin)</p>' +
           '</div>' +
         '</div>' +
 
@@ -12647,7 +12678,7 @@
         '<div style="display: flex; gap: 8px; margin-bottom: 10px; font-size: 9px;">' +
           '<div style="flex: 1; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc;">' +
             '<span style="color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 8px;">Tổng Model:</span>' +
-            '<div style="font-size: 13px; font-weight: 900; color: #0f172a;">56 <span style="font-size: 9px; font-weight: 600; color: #64748b;">mã</span></div>' +
+            '<div style="font-size: 13px; font-weight: 900; color: #0f172a;">' + products.length + ' <span style="font-size: 9px; font-weight: 600; color: #64748b;">mã</span></div>' +
           '</div>' +
           '<div style="flex: 1; padding: 6px; border: 1px solid #a7f3d0; border-radius: 6px; background: #ecfdf5;">' +
             '<span style="color: #047857; font-weight: 700; text-transform: uppercase; font-size: 8px;">Mã Tăng Giá:</span>' +
@@ -12687,7 +12718,7 @@
         if (p.brand !== lastBrand) {
           lastBrand = p.brand;
           lastCat = '';
-          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL CHÍNH HÃNG)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL CHÍNH HÃNG)';
+          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL CHÍNH HÃNG)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL CHÍNH HÃNG)';
           content += '<tr style="background: #1e1b4b; color: #f8fafc; font-weight: 800; font-size: 8.5px; text-transform: uppercase;">' +
               '<td colspan="9" style="padding: 4px 6px; border: 1px solid #cbd5e1; background: #312e81; color: white;">' +
                 brandTitle +
@@ -12833,17 +12864,17 @@
       const canViewImport = (role === 'ADMIN' || role === 'ACCOUNTANT');
       const todayStr = new Date().toLocaleDateString('vi-VN');
 
-      let titleStr = "BẢNG GIÁ SẢN PHẨM (63 MODEL)";
+      let titleStr = "BẢNG GIÁ SẢN PHẨM (" + db.products.length + " MODEL)";
       let headers = [];
       if (isSaleOnline) {
-        titleStr = "BẢNG GIÁ SẢN PHẨM – KÊNH ONLINE (63 MODEL)";
+        titleStr = "BẢNG GIÁ SẢN PHẨM – KÊNH ONLINE (" + db.products.length + " MODEL)";
         headers = [
           "STT", "Mã Model", "Hình Ảnh", "Tên Sản Phẩm", 
           "Giá NPP Online", "Giá Facebook", "Giá Sàn TMĐT", "Giá Niêm Yết", 
           "Lợi Nhuận NPP", "% LN NPP / FB", "Thông Số Kỹ Thuật"
         ];
       } else if (isSaleOffline) {
-        titleStr = "BẢNG GIÁ SẢN PHẨM – KÊNH OFFLINE (63 MODEL)";
+        titleStr = "BẢNG GIÁ SẢN PHẨM – KÊNH OFFLINE (" + db.products.length + " MODEL)";
         headers = [
           "STT", "Mã Model", "Hình Ảnh", "Tên Sản Phẩm", 
           "Giá NPP Offline", "Giá Đại Lý Offline (NPP Offline x 120%)", "% Lợi Nhuận Đại Lý", "Thông Số Kỹ Thuật"
@@ -12859,7 +12890,7 @@
           "Thông Số Kỹ Thuật"
         ];
       } else {
-        titleStr = "BẢNG GIÁ SẢN PHẨM (63 MODEL)";
+        titleStr = "BẢNG GIÁ SẢN PHẨM (" + db.products.length + " MODEL)";
         headers = [
           "STT", "Mã Model", "Hình Ảnh", "Tên Sản Phẩm", 
           "Giá NPP Online", "Giá Facebook", "Giá Sàn TMĐT", "Giá Niêm Yết", 
@@ -12886,7 +12917,7 @@
       merges.push({ s: { r: 2, c: 0 }, e: { r: 2, c: colCount - 1 } });
 
       // Dòng 4: Ngày xuất & Hiệu lực
-      rows.push(["Ngày xuất: " + todayStr + " | Áp dụng: Toàn quốc | Quy mô: 63 Model chính hãng | Đơn vị tiền tệ: VNĐ"]);
+      rows.push(["Ngày xuất: " + todayStr + " | Áp dụng: Toàn quốc | Quy mô: " + db.products.length + " Model chính hãng | Đơn vị tiền tệ: VNĐ"]);
       merges.push({ s: { r: 3, c: 0 }, e: { r: 3, c: colCount - 1 } });
 
       // Dòng 5: Dòng trống
@@ -12904,7 +12935,7 @@
           lastBrand = p.brand;
           lastCat = '';
           const brandRowIdx = rows.length;
-          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL CHÍNH HÃNG)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL CHÍNH HÃNG)';
+          const brandTitle = p.brand === 'Lock&King' ? '★ PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL CHÍNH HÃNG)' : '★ PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL CHÍNH HÃNG)';
           rows.push([brandTitle]);
           merges.push({ s: { r: brandRowIdx, c: 0 }, e: { r: brandRowIdx, c: colCount - 1 } });
         }
@@ -13123,16 +13154,16 @@
 
       // Lọc danh sách sản phẩm theo thương hiệu
       let productsToRender = db.products;
-      let brandQuyMoText = '63 Model (50 Lock&King | 13 Takin)';
+      let brandQuyMoText = catalogCounts().total + ' Model (' + catalogCounts().lk + ' Lock&King | ' + catalogCounts().tk + ' Takin)';
       let docTitleBrand = '';
 
       if (brandFilter === 'Lock&King') {
         productsToRender = db.products.filter(p => p.brand === 'Lock&King');
-        brandQuyMoText = '50 Model Thương Hiệu Lock&King';
+        brandQuyMoText = productsToRender.length + ' Model Thương Hiệu Lock&King';
         docTitleBrand = ' – THƯƠNG HIỆU LOCK&KING';
       } else if (brandFilter === 'Takin') {
         productsToRender = db.products.filter(p => p.brand === 'Takin');
-        brandQuyMoText = '13 Model Thương Hiệu Takin';
+        brandQuyMoText = productsToRender.length + ' Model Thương Hiệu Takin';
         docTitleBrand = ' – THƯƠNG HIỆU TAKIN';
       }
 
@@ -13306,7 +13337,7 @@
               '<td colspan="' + colCount + '" style="padding: 5px 8px; font-weight: 900; font-size: 10px; text-transform: uppercase; border: 1px solid #334155; background-color: #0f172a !important; color: #ffffff !important;">' +
                 '<div style="display: flex; align-items: center; gap: 6px;">' +
                   '<span style="color: #f59e0b;">★</span>' +
-                  '<span>' + (p.brand === 'Lock&King' ? 'PHẦN I – THƯƠNG HIỆU LOCK&KING (50 MODEL CHÍNH HÃNG)' : 'PHẦN II – THƯƠNG HIỆU TAKIN (13 MODEL CHÍNH HÃNG)') + '</span>' +
+                  '<span>' + (p.brand === 'Lock&King' ? 'PHẦN I – THƯƠNG HIỆU LOCK&KING (' + catalogCounts().lk + ' MODEL CHÍNH HÃNG)' : 'PHẦN II – THƯƠNG HIỆU TAKIN (' + catalogCounts().tk + ' MODEL CHÍNH HÃNG)') + '</span>' +
                 '</div>' +
               '</td>' +
             '</tr>';
@@ -13545,7 +13576,7 @@
     }
 
     function openSystemResetConfirm() {
-      if (confirm("Khôi phục toàn bộ bảng phân loại giá kênh online 63 mã gốc?")) {
+      if (confirm("Khôi phục toàn bộ bảng phân loại giá kênh online gốc?")) {
         const init = getInitialData();
         saveDB(init);
         showToast("Đã khôi phục dữ liệu gốc!");
@@ -14595,11 +14626,11 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function resetInventoryToDefault() {
-      if (confirm('Bạn có chắc chắn muốn khôi phục dữ liệu tồn kho 63 mã về mặc định?')) {
+      if (confirm('Bạn có chắc chắn muốn khôi phục dữ liệu tồn kho ' + catalogCounts().inv + ' mã về mặc định?')) {
         localStorage.setItem(STORAGE_KEY_INVENTORY, JSON.stringify(seedInventory));
         currentInventoryPage = 1;
         renderInventoryTable(1);
-        showToast('Đã khôi phục dữ liệu tồn kho 63 mã về mặc định!');
+        showToast('Đã khôi phục dữ liệu tồn kho ' + catalogCounts().inv + ' mã về mặc định!');
       }
     }
 
@@ -15029,7 +15060,7 @@ window.addEventListener('DOMContentLoaded', () => {
           saveInventoryDB(updatedList);
           currentInventoryPage = 1;
           renderInventoryTable(1);
-          showToast(`Đã cập nhật tồn kho 63 mã thành công (Khớp ${matchedRowsCount} dòng, đã tự động loại bỏ ${ignoredRowsCount} dòng ngoài danh mục)!`);
+          showToast(`Đã cập nhật tồn kho ${updatedList.length} mã thành công (Khớp ${matchedRowsCount} dòng, đã tự động loại bỏ ${ignoredRowsCount} dòng ngoài danh mục)!`);
         } catch (err) {
           console.error('Lỗi khi đọc file Excel:', err);
           alert('Có lỗi xảy ra khi đọc file Excel: ' + err.message);
@@ -15127,7 +15158,7 @@ window.addEventListener('DOMContentLoaded', () => {
       }
 
       if (matchedRowsCount === 0) {
-        alert('Không có mã nào khớp với 63 mã sản phẩm trong bảng giá! Vui lòng kiểm tra lại dữ liệu.');
+        alert('Không có mã nào khớp với ' + catalogCounts().inv + ' mã sản phẩm trong bảng giá! Vui lòng kiểm tra lại dữ liệu.');
         return;
       }
 
@@ -15136,7 +15167,7 @@ window.addEventListener('DOMContentLoaded', () => {
       closePasteInventoryModal();
       currentInventoryPage = 1;
       renderInventoryTable(1);
-      showToast(`Đã cập nhật thành công 63 mã từ Clipboard (Khớp ${matchedRowsCount} dòng, tự động bỏ ${ignoredRowsCount} dòng ngoài danh mục)!`);
+      showToast(`Đã cập nhật thành công ${catalogCounts().inv} mã từ Clipboard (Khớp ${matchedRowsCount} dòng, tự động bỏ ${ignoredRowsCount} dòng ngoài danh mục)!`);
     }
 
     // Tải file mẫu Excel chuẩn 7 cột cho 63 mã sản phẩm
@@ -15172,7 +15203,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Mau_Ton_Kho_56_Ma");
       XLSX.writeFile(wb, "Form_Mau_Cap_Nhat_Ton_Kho_56_Ma.xlsx");
-      showToast('Đã tạo và tải file Excel mẫu 63 mã thành công!');
+      showToast('Đã tạo và tải file Excel mẫu ' + catalogCounts().inv + ' mã thành công!');
     }
 
     // Xuất báo cáo tồn kho 63 mã ra file Excel
@@ -15219,7 +15250,7 @@ window.addEventListener('DOMContentLoaded', () => {
       XLSX.utils.book_append_sheet(wb, ws, "Ton_Kho_56_Ma");
       const dateStr = new Date().toISOString().slice(0, 10);
       XLSX.writeFile(wb, `Bao_Cao_Ton_Kho_56_Ma_${dateStr}.xlsx`);
-      showToast('Đã xuất báo cáo tồn kho 63 mã ra file Excel thành công!');
+      showToast('Đã xuất báo cáo tồn kho ' + catalogCounts().inv + ' mã ra file Excel thành công!');
     }
 
 
@@ -17088,7 +17119,7 @@ ${camp.rule}
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast('Đang tải file Catalogue & Bảng giá chuẩn 63 mã...', true);
+      showToast('Đang tải file Catalogue & Bảng giá chuẩn...', true);
     }
 
     
