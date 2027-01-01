@@ -7,7 +7,7 @@ const indexHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf-8');
 const start = indexHtml.indexOf('function getInitialData()');
 const end = indexHtml.indexOf('function getDB()');
 const fnCode = indexHtml.substring(start, end);
-const fn = new Function(fnCode + '; return getInitialData();');
+const fn = new Function(fnCode + '; const d = getInitialData(); d.products = sortProductsByGroup(d.products); return d;');
 const data = fn();
 const products = data.products;
 

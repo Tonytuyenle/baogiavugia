@@ -8746,7 +8746,27 @@
       return seed;
     }
 
+    // Thứ tự chuẩn của bảng giá: Lock&King trước, Takin sau; trong mỗi thương hiệu gom cùng nhóm hàng.
+    // Mã mới thêm ở cuối dữ liệu sẽ tự về đúng nhóm; STT đánh lại liên tục. (generate_excel.js và
+    // create_price_update_template.js cũng lấy hàm này từ đây, nên phải đứng giữa getInitialData và getDB.)
+    function sortProductsByGroup(products) {
+      const brandRank = b => (b === 'Lock&King' ? 0 : (b === 'Takin' ? 1 : 2));
+      const catOrder = [...new Set(products.map(p => p.categoryName))];
+      return products
+        .map((p, i) => ({ p, i }))
+        .sort((a, b) => brandRank(a.p.brand) - brandRank(b.p.brand)
+          || catOrder.indexOf(a.p.categoryName) - catOrder.indexOf(b.p.categoryName)
+          || a.i - b.i)
+        .map((x, i) => ({ ...x.p, stt: i + 1 }));
+    }
+
     function getDB() {
+      const db = loadStoredDB();
+      db.products = sortProductsByGroup(db.products || []);
+      return db;
+    }
+
+    function loadStoredDB() {
       try {
         let stored = localStorage.getItem(STORAGE_KEY);
         if (!stored) {
@@ -13264,8 +13284,6 @@
       const totalColWidth = [...headersHtml.matchAll(/width: (\d+)px/g)].reduce((s, m) => s + Number(m[1]), 0);
       headersHtml = headersHtml.replace(/width: (\d+)px/g, (m, w) => 'width: ' + (w / totalColWidth * 100).toFixed(3) + '%');
 
-      // Gom theo thương hiệu rồi nhóm hàng để mỗi tiêu đề chỉ xuất hiện một lần
-      productsToRender = groupProductsForPrint(productsToRender);
       const sttByCode = new Map(productsToRender.map((p, i) => [p.canonicalCode, i + 1]));
 
       const buildPagesHtml = function(pageProductBatches) {
@@ -13491,18 +13509,6 @@
 
       // Chia trang A4 Ngang theo chiều cao thực tế của từng dòng
       area.innerHTML = buildPagesHtml(paginateCatalogPdf(productsToRender, buildPagesHtml));
-    }
-
-    // Sắp xếp: Lock&King trước, Takin sau; trong mỗi thương hiệu gom cùng nhóm hàng, giữ thứ tự sẵn có
-    function groupProductsForPrint(products) {
-      const brandRank = b => (b === 'Lock&King' ? 0 : (b === 'Takin' ? 1 : 2));
-      const catOrder = [...new Set(products.map(p => p.categoryName))];
-      return products
-        .map((p, i) => ({ p, i }))
-        .sort((a, b) => brandRank(a.p.brand) - brandRank(b.p.brand)
-          || catOrder.indexOf(a.p.categoryName) - catOrder.indexOf(b.p.categoryName)
-          || a.i - b.i)
-        .map(x => x.p);
     }
 
     // Dựng thử ngoài màn hình để đo chiều cao, rồi xếp sản phẩm sao cho không trang nào bị tràn
